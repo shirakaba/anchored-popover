@@ -3,9 +3,15 @@
 <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Illo odit est porro quos harum recusandae eveniet veritatis aliquam, culpa, quisquam, provident delectus quasi! Natus distinctio quibusdam architecto voluptate repudiandae. Cupiditate? Minima deserunt quasi nulla eius ab, eum amet nemo laborum dicta debitis earum rem officiis eligendi non veniam ipsa numquam optio sed. Earum rerum distinctio nam atque incidunt, asperiores nemo! Lorem ipsum dolor sit amet consectetur adipisicing elit. Illo odit est porro quos harum recusandae eveniet veritatis aliquam, culpa, quisquam, provident delectus quasi! Natus distinctio quibusdam architecto voluptate repudiandae. Cupiditate? Minima deserunt quasi nulla eius ab, eum amet nemo laborum dicta debitis earum rem officiis eligendi non veniam ipsa numquam optio sed. Earum rerum distinctio nam atque incidunt, asperiores nemo!</p>
 
 <div class="tooltip anchor-to-word" popover="manual">
-  <!-- <div style="--size: 400px; width: var(--size); height: var(--size); background-color: greenyellow;"></div> -->
-   Lorem ipsum dolor sit amet consectetur adipisicing elit. Illo odit est porro quos harum recusandae eveniet veritatis aliquam, culpa, quisquam, provident delectus quasi! Natus distinctio quibusdam architecto voluptate repudiandae. Cupiditate? Minima deserunt quasi nulla eius ab, eum amet nemo laborum dicta debitis earum rem officiis eligendi non veniam ipsa numquam optio sed. Earum rerum distinctio nam atque incidunt, asperiores nemo! Lorem ipsum dolor sit amet consectetur adipisicing elit.
-   <!-- Illo odit est porro quos harum recusandae eveniet veritatis aliquam, culpa, quisquam, provident delectus quasi! Natus distinctio quibusdam architecto voluptate repudiandae. Cupiditate? Minima deserunt quasi nulla eius ab, eum amet nemo laborum dicta debitis earum rem officiis eligendi non veniam ipsa numquam optio sed. Earum rerum distinctio nam atque incidunt, asperiores nemo! -->
+  <div class="beaks">
+    <div class="beak beak-up"></div>
+    <div class="beak beak-down"></div>
+  </div>
+  <p>
+    <!-- <div style="--size: 400px; width: var(--size); height: var(--size); background-color: greenyellow;"></div> -->
+     Lorem ipsum dolor sit amet consectetur adipisicing elit. Illo odit est porro quos harum recusandae eveniet veritatis aliquam, culpa, quisquam, provident delectus quasi! Natus distinctio quibusdam architecto voluptate repudiandae. Cupiditate? Minima deserunt quasi nulla eius ab, eum amet nemo laborum dicta debitis earum rem officiis eligendi non veniam ipsa numquam optio sed. Earum rerum distinctio nam atque incidunt, asperiores nemo! Lorem ipsum dolor sit amet consectetur adipisicing elit.
+     <!-- Illo odit est porro quos harum recusandae eveniet veritatis aliquam, culpa, quisquam, provident delectus quasi! Natus distinctio quibusdam architecto voluptate repudiandae. Cupiditate? Minima deserunt quasi nulla eius ab, eum amet nemo laborum dicta debitis earum rem officiis eligendi non veniam ipsa numquam optio sed. Earum rerum distinctio nam atque incidunt, asperiores nemo! -->
+  </p>
 </div>
 <script>document.querySelector("div").showPopover();</script>
 <style>
@@ -26,6 +32,34 @@
     color: rgb(30, 30, 30);
     anchor-name: --word;
   }
+  .beaks {
+    position: relative;
+    --beak-color: cyan;
+    --beak-size: 40px;
+    width: var(--beak-size);
+    height: var(--beak-size);
+    display: flex;
+    flex-direction: column;
+    top: var(--anchor-top);
+  }
+  .beak {
+    width: 0;
+    height: 0;
+  }
+  .beak-up {
+    border-left: var(--beak-size) solid transparent;
+    border-right: var(--beak-size) solid transparent;
+
+    border-bottom: var(--beak-size) solid var(--beak-color);
+  }
+  .beak-down {
+    border-left: var(--beak-size) solid transparent;
+    border-right: var(--beak-size) solid transparent;
+    
+    border-top: var(--beak-size) solid var(--beak-color);
+  }
+
+
   /* Based on: https://codepen.io/una/pen/jEbyJXW/a2cd3e11c701de8fc3c1e77ae000ec49 */
   .tooltip {
     /* https://developer.mozilla.org/en-US/docs/Web/CSS/position-area */
@@ -34,9 +68,11 @@
     /* https://developer.mozilla.org/en-US/docs/Web/CSS/position-try-order */
     /* https://developer.mozilla.org/en-US/docs/Web/CSS/position-visibility */
     position-area: block-end span-all;
-    position-try: most-block-size flip-block, flip-inline, flip-block flip-inline;
+    position-try: most-block-size flip-block;
     /* Note: Not working even in Chrome in the MDN example */
     position-visibility: anchors-visible;
+
+    --anchor-top: anchor(top);
 
     background: black;
     color: white;
@@ -66,8 +102,8 @@
 
     border: none;
     box-sizing: border-box;
-    block-size: max(calc(100% - var(--margin-block-start) - var(--margin-block-end)), 0%);
-    inline-size: max(calc(100% - var(--margin-inline) - var(--margin-inline)), 0%);
+    max-block-size: max(calc(100% - var(--margin-block-start) - var(--margin-block-end)), 0%);
+    max-inline-size: max(calc(100% - var(--margin-inline) - var(--margin-inline)), 0%);
     /*
       This justifies to the viewport rather than the anchor. There's also
       anchor-center to justify to the anchor (useful for the beak).

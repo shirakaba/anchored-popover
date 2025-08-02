@@ -1,0 +1,66 @@
+<p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Illo odit est porro quos harum recusandae eveniet veritatis aliquam, culpa, quisquam, provident delectus quasi! Natus distinctio quibusdam architecto voluptate repudiandae. Cupiditate? Minima deserunt quasi nulla eius ab, eum amet nemo laborum dicta debitis earum rem officiis eligendi non veniam ipsa numquam optio sed. Earum rerum distinctio nam atque incidunt, asperiores nemo! Lorem ipsum dolor sit amet consectetur adipisicing elit. Illo odit est porro quos harum recusandae eveniet veritatis aliquam, culpa, quisquam, provident delectus quasi! Natus distinctio quibusdam architecto voluptate repudiandae. Cupiditate? Minima deserunt quasi nulla eius ab, eum amet nemo laborum dicta debitis earum rem officiis eligendi non veniam ipsa numquam optio sed. Earum rerum distinctio nam atque incidunt, asperiores nemo!</p>
+<p>A <span class="word">word</span>.</p>
+<p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Illo odit est porro quos harum recusandae eveniet veritatis aliquam, culpa, quisquam, provident delectus quasi! Natus distinctio quibusdam architecto voluptate repudiandae. Cupiditate? Minima deserunt quasi nulla eius ab, eum amet nemo laborum dicta debitis earum rem officiis eligendi non veniam ipsa numquam optio sed. Earum rerum distinctio nam atque incidunt, asperiores nemo! Lorem ipsum dolor sit amet consectetur adipisicing elit. Illo odit est porro quos harum recusandae eveniet veritatis aliquam, culpa, quisquam, provident delectus quasi! Natus distinctio quibusdam architecto voluptate repudiandae. Cupiditate? Minima deserunt quasi nulla eius ab, eum amet nemo laborum dicta debitis earum rem officiis eligendi non veniam ipsa numquam optio sed. Earum rerum distinctio nam atque incidunt, asperiores nemo!</p>
+
+<div class="tooltip anchor-to-word" popover="manual">Word tooltip</div>
+<script>document.querySelector("div").showPopover();</script>
+<style>
+  /* :root {
+    background-color: rgb(30, 30, 30);
+    color: rgb(220,220,220);
+    font-family: sans-serif;
+  } */
+  body {
+    margin: 0;
+  }
+  p {
+    margin: 0;
+    font-size: 36px;
+  }
+  .word {
+    background-color: greenyellow;
+    color: rgb(30, 30, 30);
+    anchor-name: --word;
+  }
+  /* Based on: https://codepen.io/una/pen/jEbyJXW/a2cd3e11c701de8fc3c1e77ae000ec49 */
+  .tooltip {
+    /* https://developer.mozilla.org/en-US/docs/Web/CSS/position-area */
+    /* https://developer.mozilla.org/en-US/docs/Web/CSS/position-try */
+    /* https://developer.mozilla.org/en-US/docs/Web/CSS/position-try-fallbacks */
+    /* https://developer.mozilla.org/en-US/docs/Web/CSS/position-try-order */
+    /* https://developer.mozilla.org/en-US/docs/Web/CSS/position-visibility */
+    position-area: block-end;
+    position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+
+    background: black;
+    color: white;
+    padding: 0.5rem;
+    font-size: 50px;
+    border: none;
+
+    /* Must set a value for margin to override 'auto'. */
+    margin: 0;
+
+    --inset-inline: 1rem;
+    /*
+      We may want the inset start/end to differ to give more gutter to the arrow
+      or screen edge.
+
+      We could alternatively use margin rather than inset, but I notice that
+      position-try-fallbacks is based on whether the box overflows its
+      "inset-modified containing block", so I want to avoid margin just in case.
+    */
+    --inset-block-start: 1rem;
+    --inset-block-end: 1rem;
+    inset-inline: var(--inset-inline);
+    inset-block-start: var(--inset-block-start);
+    inset-block-end: var(--inset-block-end);
+
+    border: none;
+    box-sizing: border-box;
+    block-size: max(calc(100% - var(--inset-block-start) - var(--inset-block-end)), 0%);
+  }
+  .anchor-to-word {
+    position-anchor: --word;
+  }
+</style>

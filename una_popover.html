@@ -1,10 +1,11 @@
 <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Illo odit est porro quos harum recusandae eveniet veritatis aliquam, culpa, quisquam, provident delectus quasi! Natus distinctio quibusdam architecto voluptate repudiandae. Cupiditate? Minima deserunt quasi nulla eius ab, eum amet nemo laborum dicta debitis earum rem officiis eligendi non veniam ipsa numquam optio sed. Earum rerum distinctio nam atque incidunt, asperiores nemo! Lorem ipsum dolor sit amet consectetur adipisicing elit. Illo odit est porro quos harum recusandae eveniet veritatis aliquam, culpa, quisquam, provident delectus quasi! Natus distinctio quibusdam architecto voluptate repudiandae. Cupiditate? Minima deserunt quasi nulla eius ab, eum amet nemo laborum dicta debitis earum rem officiis eligendi non veniam ipsa numquam optio sed. Earum rerum distinctio nam atque incidunt, asperiores nemo!</p>
-<p>A <span class="word">word</span>.</p>
+<p>In here we shall jolly well nest a <span class="word">word</span> to verily anchor onto.</p>
 <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Illo odit est porro quos harum recusandae eveniet veritatis aliquam, culpa, quisquam, provident delectus quasi! Natus distinctio quibusdam architecto voluptate repudiandae. Cupiditate? Minima deserunt quasi nulla eius ab, eum amet nemo laborum dicta debitis earum rem officiis eligendi non veniam ipsa numquam optio sed. Earum rerum distinctio nam atque incidunt, asperiores nemo! Lorem ipsum dolor sit amet consectetur adipisicing elit. Illo odit est porro quos harum recusandae eveniet veritatis aliquam, culpa, quisquam, provident delectus quasi! Natus distinctio quibusdam architecto voluptate repudiandae. Cupiditate? Minima deserunt quasi nulla eius ab, eum amet nemo laborum dicta debitis earum rem officiis eligendi non veniam ipsa numquam optio sed. Earum rerum distinctio nam atque incidunt, asperiores nemo!</p>
 
 <div class="tooltip anchor-to-word" popover="manual">
   <!-- <div style="--size: 400px; width: var(--size); height: var(--size); background-color: greenyellow;"></div> -->
-   Lorem ipsum dolor sit amet consectetur adipisicing elit. Illo odit est porro quos harum recusandae eveniet veritatis aliquam, culpa, quisquam, provident delectus quasi! Natus distinctio quibusdam architecto voluptate repudiandae. Cupiditate? Minima deserunt quasi nulla eius ab, eum amet nemo laborum dicta debitis earum rem officiis eligendi non veniam ipsa numquam optio sed. Earum rerum distinctio nam atque incidunt, asperiores nemo! Lorem ipsum dolor sit amet consectetur adipisicing elit. Illo odit est porro quos harum recusandae eveniet veritatis aliquam, culpa, quisquam, provident delectus quasi! Natus distinctio quibusdam architecto voluptate repudiandae. Cupiditate? Minima deserunt quasi nulla eius ab, eum amet nemo laborum dicta debitis earum rem officiis eligendi non veniam ipsa numquam optio sed. Earum rerum distinctio nam atque incidunt, asperiores nemo!
+   Lorem ipsum dolor sit amet consectetur adipisicing elit. Illo odit est porro quos harum recusandae eveniet veritatis aliquam, culpa, quisquam, provident delectus quasi! Natus distinctio quibusdam architecto voluptate repudiandae. Cupiditate? Minima deserunt quasi nulla eius ab, eum amet nemo laborum dicta debitis earum rem officiis eligendi non veniam ipsa numquam optio sed. Earum rerum distinctio nam atque incidunt, asperiores nemo! Lorem ipsum dolor sit amet consectetur adipisicing elit.
+   <!-- Illo odit est porro quos harum recusandae eveniet veritatis aliquam, culpa, quisquam, provident delectus quasi! Natus distinctio quibusdam architecto voluptate repudiandae. Cupiditate? Minima deserunt quasi nulla eius ab, eum amet nemo laborum dicta debitis earum rem officiis eligendi non veniam ipsa numquam optio sed. Earum rerum distinctio nam atque incidunt, asperiores nemo! -->
 </div>
 <script>document.querySelector("div").showPopover();</script>
 <style>
@@ -18,7 +19,7 @@
   }
   p {
     margin: 0;
-    font-size: 36px;
+    font-size: 100px;
   }
   .word {
     background-color: greenyellow;
@@ -32,9 +33,7 @@
     /* https://developer.mozilla.org/en-US/docs/Web/CSS/position-try-fallbacks */
     /* https://developer.mozilla.org/en-US/docs/Web/CSS/position-try-order */
     /* https://developer.mozilla.org/en-US/docs/Web/CSS/position-visibility */
-    /* position-area: block-end; */
-    /* position-area: block-end span-all; */
-    position-area: top left;
+    position-area: block-end span-all;
     position-try: most-block-size flip-block, flip-inline, flip-block flip-inline;
     /* Note: Not working even in Chrome in the MDN example */
     position-visibility: anchors-visible;
@@ -50,7 +49,7 @@
 
     --inset-inline: 1rem;
     /*
-      We may want the inset start/end to differ to give more gutter to the arrow
+      We may want the inset start/end to differ to give more gutter to the beak
       or screen edge.
 
       We could alternatively use margin rather than inset, but I notice that
@@ -66,6 +65,12 @@
     border: none;
     box-sizing: border-box;
     block-size: max(calc(100% - var(--inset-block-start) - var(--inset-block-end)), 0%);
+    inline-size: max(calc(100% - var(--inset-inline) - var(--inset-inline)), 0%);
+    /*
+      This justifies to the viewport rather than the anchor. There's also
+      anchor-center to justify to the anchor (useful for the beak).
+    */
+    justify-self: center;
   }
   .anchor-to-word {
     position-anchor: --word;

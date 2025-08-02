@@ -45,9 +45,11 @@
     border: none;
 
     /* Must set a value for margin to override 'auto'. */
-    margin: 0;
+    margin-inline: var(--margin-inline);
+    margin-block-start: var(--margin-block-start);
+    margin-block-end: var(--margin-block-end);
 
-    --inset-inline: 1rem;
+    --margin-inline: 1rem;
     /*
       We may want the inset start/end to differ to give more gutter to the beak
       or screen edge.
@@ -56,21 +58,22 @@
       position-try-fallbacks is based on whether the box overflows its
       "inset-modified containing block", so I want to avoid margin just in case.
     */
-    --inset-block-start: 1rem;
-    --inset-block-end: 1rem;
-    inset-inline: var(--inset-inline);
-    inset-block-start: var(--inset-block-start);
-    inset-block-end: var(--inset-block-end);
+    --margin-block-start: 1rem;
+    --margin-block-end: 1rem;
+    margin-inline: var(--margin-inline);
+    margin-block-start: var(--margin-block-start);
+    margin-block-end: var(--margin-block-end);
 
     border: none;
     box-sizing: border-box;
-    block-size: max(calc(100% - var(--inset-block-start) - var(--inset-block-end)), 0%);
-    inline-size: max(calc(100% - var(--inset-inline) - var(--inset-inline)), 0%);
+    block-size: max(calc(100% - var(--margin-block-start) - var(--margin-block-end)), 0%);
+    inline-size: max(calc(100% - var(--margin-inline) - var(--margin-inline)), 0%);
     /*
       This justifies to the viewport rather than the anchor. There's also
       anchor-center to justify to the anchor (useful for the beak).
     */
-    justify-self: center;
+    /* justify-self: center; */
+    justify-self: anchor-center;
   }
   .anchor-to-word {
     position-anchor: --word;

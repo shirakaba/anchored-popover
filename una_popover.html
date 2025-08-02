@@ -2,7 +2,10 @@
 <p>A <span class="word">word</span>.</p>
 <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Illo odit est porro quos harum recusandae eveniet veritatis aliquam, culpa, quisquam, provident delectus quasi! Natus distinctio quibusdam architecto voluptate repudiandae. Cupiditate? Minima deserunt quasi nulla eius ab, eum amet nemo laborum dicta debitis earum rem officiis eligendi non veniam ipsa numquam optio sed. Earum rerum distinctio nam atque incidunt, asperiores nemo! Lorem ipsum dolor sit amet consectetur adipisicing elit. Illo odit est porro quos harum recusandae eveniet veritatis aliquam, culpa, quisquam, provident delectus quasi! Natus distinctio quibusdam architecto voluptate repudiandae. Cupiditate? Minima deserunt quasi nulla eius ab, eum amet nemo laborum dicta debitis earum rem officiis eligendi non veniam ipsa numquam optio sed. Earum rerum distinctio nam atque incidunt, asperiores nemo!</p>
 
-<div class="tooltip anchor-to-word" popover="manual">Word tooltip</div>
+<div class="tooltip anchor-to-word" popover="manual">
+  <!-- <div style="--size: 400px; width: var(--size); height: var(--size); background-color: greenyellow;"></div> -->
+   Lorem ipsum dolor sit amet consectetur adipisicing elit. Illo odit est porro quos harum recusandae eveniet veritatis aliquam, culpa, quisquam, provident delectus quasi! Natus distinctio quibusdam architecto voluptate repudiandae. Cupiditate? Minima deserunt quasi nulla eius ab, eum amet nemo laborum dicta debitis earum rem officiis eligendi non veniam ipsa numquam optio sed. Earum rerum distinctio nam atque incidunt, asperiores nemo! Lorem ipsum dolor sit amet consectetur adipisicing elit. Illo odit est porro quos harum recusandae eveniet veritatis aliquam, culpa, quisquam, provident delectus quasi! Natus distinctio quibusdam architecto voluptate repudiandae. Cupiditate? Minima deserunt quasi nulla eius ab, eum amet nemo laborum dicta debitis earum rem officiis eligendi non veniam ipsa numquam optio sed. Earum rerum distinctio nam atque incidunt, asperiores nemo!
+</div>
 <script>document.querySelector("div").showPopover();</script>
 <style>
   /* :root {
@@ -29,8 +32,12 @@
     /* https://developer.mozilla.org/en-US/docs/Web/CSS/position-try-fallbacks */
     /* https://developer.mozilla.org/en-US/docs/Web/CSS/position-try-order */
     /* https://developer.mozilla.org/en-US/docs/Web/CSS/position-visibility */
-    position-area: block-end;
-    position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+    /* position-area: block-end; */
+    /* position-area: block-end span-all; */
+    position-area: top left;
+    position-try: most-block-size flip-block, flip-inline, flip-block flip-inline;
+    /* Note: Not working even in Chrome in the MDN example */
+    position-visibility: anchors-visible;
 
     background: black;
     color: white;

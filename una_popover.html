@@ -73,8 +73,11 @@
     */
     /* inset: auto; */
 
+    --preferred-inline-size: 500px;
     max-block-size: max(calc(100% - var(--margin-block-start) - var(--margin-block-end)), 0%);
-    max-inline-size: max(calc(100% - var(--margin-inline) - var(--margin-inline)), 0%);
+    inline-size: var(--preferred-inline-size);
+    max-inline-size: max(min(calc(100% - var(--margin-inline) - var(--margin-inline)), var(--preferred-inline-size)), 0%);
+
     /*
       This justifies to the viewport rather than the anchor. There's also
       anchor-center to justify to the anchor (useful for the beak).
